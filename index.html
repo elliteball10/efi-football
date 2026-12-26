@@ -1,99 +1,111 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#091018"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="EFI">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<title>EFI — Elite Football Intelligence</title>
-<style>
-:root{--bg:#080f17;--panel:#111c27;--panel2:#162330;--lime:#b9f45d;--muted:#91a0ad;--white:#f4f7f9;--line:#263645;--red:#ff6b6b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
-header{padding:calc(20px + env(safe-area-inset-top)) 19px 17px;background:linear-gradient(135deg,#132331,#080f17 75%);border-bottom:1px solid var(--line)}
-.brand{font-size:12px;letter-spacing:3px;color:var(--lime);font-weight:900}.headrow{display:flex;align-items:center;justify-content:space-between;margin-top:9px}h1{font-size:30px;letter-spacing:-1px;margin:0;font-weight:850}.sub{font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:5px}
-main{padding:18px;max-width:720px;margin:auto}.tab{display:none}.tab.active{display:block}.hero{background:linear-gradient(130deg,#1c3440,#111c27 70%);border:1px solid #314454;border-radius:22px;padding:20px;margin-bottom:15px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--lime);font-weight:800}.hero h2{font-size:28px;line-height:1.05;margin:11px 0}.hero p,.muted{color:var(--muted);font-size:13px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:13px 0}.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.tile .num{font-size:29px;font-weight:850;margin:8px 0}.tile .lab{font-size:10px;color:var(--muted);letter-spacing:1.2px;font-weight:800}.section{display:flex;align-items:center;justify-content:space-between;margin:23px 0 11px;font-weight:800;font-size:14px}.btn{border:0;border-radius:13px;background:var(--lime);color:#10170a;padding:13px 15px;font-weight:850;font-size:12px;letter-spacing:.4px;width:100%;margin:6px 0;cursor:pointer}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--white)}.btn.danger{background:#351e23;color:#ffaaaa}.item{display:flex;align-items:center;gap:12px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:9px 0}.chip{min-width:48px;height:45px;display:grid;place-items:center;background:#263a2a;color:var(--lime);border-radius:12px;font-weight:900;font-size:12px}.itemmain{flex:1;min-width:0}.itemmain b{display:block;font-size:14px}.itemmain small{display:block;color:var(--muted);margin-top:5px;font-size:11px}.score{font-size:20px;font-weight:900}.empty{padding:18px;border:1px dashed #3b4c5b;border-radius:15px;color:var(--muted);font-size:13px;line-height:1.5}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;background:#0b141eF2;border-top:1px solid var(--line);padding:9px 4px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(18px)}nav button{border:0;background:none;color:#81909d;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:55px}nav button span{font-size:19px}nav button.active{color:var(--lime)}
-dialog{border:1px solid #405261;background:#111c27;color:var(--white);border-radius:20px;width:calc(100% - 30px);max-width:480px;padding:20px}dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}dialog h3{margin:0 0 14px}label{display:block;color:var(--muted);font-size:11px;margin:12px 0 5px}input,select,textarea{width:100%;padding:13px;border:1px solid #354858;border-radius:11px;background:#09131d;color:white;font:inherit;font-size:14px}textarea{min-height:75px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}.close{float:right;background:none;color:var(--muted);border:0;font-size:22px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.badge{font-size:10px;color:var(--lime);font-weight:800;letter-spacing:1px}
-</style>
-</head>
-<body>
-<header><div class="brand">EFI / ELITE FOOTBALL INTELLIGENCE</div><div class="headrow"><div><h1 id="heading">Overview</h1><div class="sub">YOUR GAME. DECODED.</div></div><div style="color:var(--lime);font-size:27px">◈</div></div></header>
-<main>
-<section class="tab active" id="overview">
-<div class="hero"><div class="eyebrow">MATCHDAY COMMAND CENTRE</div><h2>Turn every match<br>into insight.</h2><p>Your personal eFootball performance archive. Build your season, understand your squad and keep every result.</p></div>
-<div class="grid">
-<div class="tile"><div class="lab">MATCHES</div><div class="num" id="mCount">0</div></div><div class="tile"><div class="lab">WINS</div><div class="num" id="wins">0</div></div>
-<div class="tile"><div class="lab">GOALS SCORED</div><div class="num" id="goals">0</div></div><div class="tile"><div class="lab">SQUAD PLAYERS</div><div class="num" id="pCount">0</div></div>
-</div>
-<div class="section">LATEST RESULT <span class="badge">SEASON TRACKER</span></div><div id="latest" class="empty">Your match archive starts here. Add a result in Matches.</div>
-<div class="section">EFI STANDARD</div><div class="card muted">Verified facts and AI estimates will be separated. EFI will explain its ratings instead of presenting uncertain statistics as exact.</div>
-</section>
-<section class="tab" id="matches">
-<div class="section">MATCH HISTORY <span class="badge">LOCAL ARCHIVE</span></div>
-<button class="btn" onclick="openDialog('matchDialog')">＋ ADD MATCH RESULT</button><div id="matchList"></div>
-</section>
-<section class="tab" id="squad">
-<div class="section">YOUR PLAYER DATABASE <span class="badge">SQUAD</span></div>
-<button class="btn" onclick="openDialog('playerDialog')">＋ ADD PLAYER</button><div id="playerList"></div>
-</section>
-<section class="tab" id="highlights">
-<div class="hero"><div class="eyebrow">THE EFI EDIT</div><h2>Your personal<br>match film archive.</h2><p>Start by logging goals, assists, saves and skill moments. Automated video capture and cinematic editing are later milestones.</p></div>
-<button class="btn" onclick="openDialog('highlightDialog')">＋ LOG A HIGHLIGHT</button><div id="highlightList"></div>
-</section>
-<section class="tab" id="vault">
-<div class="section">YOUR DATA. YOUR CONTROL.</div>
-<div class="card"><b>Local data vault</b><p class="muted">Your match records, squad and highlight log are stored on this device. Export backups regularly to iCloud Drive or Google Drive.</p></div>
-<button class="btn" onclick="exportBackup()">⇧ EXPORT EFI BACKUP (.JSON)</button>
-<button class="btn secondary" onclick="document.getElementById('restoreFile').click()">⇩ RESTORE FROM BACKUP</button><input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restoreBackup(event)">
-<div class="section">ABOUT EFI v0.1</div><div class="card muted">Foundation build: match history, squad database, player records, highlight log and portable backups. Live game capture, automated vision analysis, advanced ratings and rendered highlight videos are not implemented in this version.</div>
-<div class="hint" style="margin-top:14px">Data is saved in this browser's local storage. Export your backup before clearing browser data, changing devices or reinstalling.</div>
-</section>
-</main>
-<nav>
-<button class="active" data-tab="overview" onclick="switchTab('overview',this)"><span>⌂</span>HOME</button>
-<button data-tab="matches" onclick="switchTab('matches',this)"><span>◷</span>MATCHES</button>
-<button data-tab="squad" onclick="switchTab('squad',this)"><span>♙</span>SQUAD</button>
-<button data-tab="highlights" onclick="switchTab('highlights',this)"><span>▣</span>REELS</button>
-<button data-tab="vault" onclick="switchTab('vault',this)"><span>▤</span>VAULT</button>
-</nav>
-
-<dialog id="matchDialog"><button class="close" onclick="closeDialog('matchDialog')">×</button><h3>Record a match</h3>
-<label>Opponent</label><input id="opponent" placeholder="Opponent name">
-<label>Competition / mode</label><input id="competition" value="eFootball League">
-<div class="formrow"><div><label>Your goals</label><input id="gf" type="number" min="0" max="30" value="0"></div><div><label>Opponent goals</label><input id="ga" type="number" min="0" max="30" value="0"></div></div>
-<label>Notes</label><textarea id="matchNotes" placeholder="Tactics, standout moments…"></textarea><button class="btn" onclick="saveMatch()">SAVE MATCH</button></dialog>
-
-<dialog id="playerDialog"><button class="close" onclick="closeDialog('playerDialog')">×</button><h3>Add squad player</h3>
-<label>Player name</label><input id="playerName" placeholder="Player name">
-<div class="formrow"><div><label>Position</label><select id="position"><option>CF</option><option>SS</option><option>LWF</option><option>RWF</option><option>AMF</option><option>CMF</option><option>DMF</option><option>LB</option><option>RB</option><option>CB</option><option>GK</option></select></div><div><label>Overall rating</label><input id="overall" type="number" min="0" max="110" placeholder="Optional"></div></div>
-<label>Notes / playstyle</label><textarea id="playerNotes" placeholder="Card type, playstyle, strengths…"></textarea><button class="btn" onclick="savePlayer()">SAVE PLAYER</button></dialog>
-
-<dialog id="highlightDialog"><button class="close" onclick="closeDialog('highlightDialog')">×</button><h3>Log a highlight</h3>
-<label>Moment title</label><input id="highlightTitle" placeholder="e.g. Messi long-range winner">
-<label>Event type</label><select id="eventType"><option>Goal</option><option>Assist</option><option>Skill move</option><option>Save</option><option>Defensive play</option><option>Match winner</option><option>Other</option></select>
-<label>Date</label><input id="highlightDate" type="date"><button class="btn" onclick="saveHighlight()">SAVE MOMENT</button></dialog>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08101d"><link rel="manifest" href="manifest.webmanifest"><title>EFI — Elite Football Intelligence</title><style>
+:root{color-scheme:dark;--bg:#08101d;--panel:#142238;--line:#2a405d;--mint:#75e1c2;--muted:#a4b4ca}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7ff;font:14px system-ui}header{padding:22px 16px;background:linear-gradient(130deg,#1a4260,#08101d)}h1{margin:0;font-size:23px}header p,.hint,.small{color:var(--muted)}nav{display:flex;overflow:auto;gap:6px;padding:9px;position:sticky;top:0;background:#08101d}button{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:white;font-weight:650}nav button.active,.primary{background:var(--mint);color:#06150f}main{max-width:850px;margin:auto;padding:8px 12px 40px}.page{display:none}.page.active{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}h2{font-size:18px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{font-size:24px;font-weight:800}.small{font-size:11px}label{display:block;font-size:12px;color:#cad7e8;margin:7px 0}input,select,textarea{display:block;width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:#0b1728;color:white;margin-top:4px;font:inherit}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.item{padding:10px 0;border-bottom:1px solid var(--line)}.player{display:flex;gap:10px;align-items:center}.portrait{width:60px;height:75px;object-fit:cover;background:#0b1728;border-radius:8px}.hint{font-size:11px;line-height:1.5}.btn{margin:3px 3px 3px 0}.danger{background:#482133}footer{text-align:center;color:var(--muted);padding:20px;font-size:11px}</style></head><body>
+<header><h1>EFI <span style="color:#75e1c2">/</span> ELITE FOOTBALL INTELLIGENCE</h1><p>Your personal eFootball performance studio</p></header>
+<nav><button class="active" data-tab="home">Overview</button><button data-tab="players">Players</button><button data-tab="match">New Match</button><button data-tab="history">History</button><button data-tab="highlights">Highlights</button><button data-tab="awards">Season Awards & Hall of Fame</button><button data-tab="backup">Backup</button></nav><main>
+<section id="home" class="page active"><div class="grid"><div class="card"><div class="stat" id="games">0</div><div class="small">MATCHES</div></div><div class="card"><div class="stat" id="wins">0</div><div class="small">WINS</div></div><div class="card"><div class="stat" id="goals">0</div><div class="small">GOALS FOR</div></div><div class="card"><div class="stat" id="squad">0</div><div class="small">PLAYERS</div></div></div><div class="card"><h2>Top career scorers</h2><div id="topPlayers">Add players to begin.</div></div><div class="card"><h2>How stats work</h2><p class="hint">Enter existing career totals as baselines. When you record a match and add player events, EFI adds those goals, assists, appearances and clean sheets to the saved totals. Upload the actual eFootball card image for each player.</p></div></section>
+<section id="players" class="page"><div class="card"><h2>Add / edit player</h2><label>Player name<input id="pn" placeholder="Lionel Messi"></label><div class="fields"><label>Position<input id="pp" placeholder="AMF"></label><label>Card version<input id="pc" placeholder="Epic / Show Time"></label><label>Age<input id="page" type="number" min="1" max="99" placeholder="Optional"></label><label>Career goals baseline<input id="pg" type="number" min="0" value="0"></label><label>Career assists baseline<input id="pa" type="number" min="0" value="0"></label><label>Appearances baseline<input id="pap" type="number" min="0" value="0"></label><label>Clean sheets baseline<input id="pcs" type="number" min="0" value="0"></label></div><label>Actual eFootball card image<input id="pi" type="file" accept="image/*"></label><p class="hint">Your uploaded card image is used. EFI does not generate player portraits.</p><button class="primary" id="saveP">Save player</button></div><div class="card"><h2>Player database</h2><div id="plist">No players yet.</div></div><div class="card" id="detail" hidden></div></section>
+<section id="match" class="page"><div class="card"><h2>Match report</h2><div class="fields"><label>Opponent<input id="opp"></label><label>Competition<input id="comp"></label><label>Your score<input id="sf" type="number" min="0" value="0"></label><label>Opponent score<input id="sa" type="number" min="0" value="0"></label></div><h3>Attacking & possession</h3><div id="attack" class="fields"></div><h3>Defending & goalkeeper</h3><div id="defence" class="fields"></div><h3>Physical & advanced (manual/estimated)</h3><div id="advanced" class="fields"></div><p class="hint">Stats such as distance, speed, heatmaps, xG, xA and PPDA are manual or estimates in this version; they are not automatically extracted from gameplay.</p><h3>Player match events — add to career totals</h3><label>Player<select id="ep"></select></label><div class="fields"><label>Goals<input id="eg" type="number" min="0" value="0"></label><label>Assists<input id="ea" type="number" min="0" value="0"></label><label>Appearances<input id="eap" type="number" min="0" value="1"></label><label>Clean sheets<input id="ecs" type="number" min="0" value="0"></label><label>Dribbles completed<input id="edr" type="number" min="0" value="0"></label><label>Key passes<input id="ekp" type="number" min="0" value="0"></label><label>Tackles won<input id="etw" type="number" min="0" value="0"></label><label>Saves<input id="esv" type="number" min="0" value="0"></label><label>Goals conceded<input id="egc" type="number" min="0" value="0"></label><label>Rating /10<input id="er" type="number" min="0" max="10" step=".1"></label></div><button id="addEvent">Add player event</button><div id="pending" class="small">No player events added.</div><label>Match notes<textarea id="notes"></textarea></label><button class="primary" id="saveM">Save match and update career totals</button></div></section>
+<section id="history" class="page"><div class="card"><h2>Match history</h2><div id="mlist">No matches.</div></div></section>
+<section id="highlights" class="page"><div class="card"><h2>Highlight timeline</h2><label>Match<select id="hm"></select></label><div class="fields"><label>Moment<select id="ht"><option>Goal</option><option>Assist</option><option>Big chance created</option><option>Big chance missed</option><option>Key pass</option><option>Skill move</option><option>Dribble</option><option>Great save</option><option>Tackle / interception</option></select></label><label>Timestamp<input id="hmin" placeholder="12:34"></label></div><label>Player<input id="hplayer"></label><label>Details<input id="hd"></label><label>Optional video clip<input id="hv" type="file" accept="video/*"></label><button class="primary" id="saveH">Save highlight</button></div><div class="card"><h2>Saved moments</h2><div id="hlist">No highlights yet.</div></div></section>
+<section id="awards" class="page"><div class="card"><h2>Season Awards & Honours</h2><p class="hint">EFI season: 1 July – 30 June. Awards are calculated from player events recorded in EFI for the selected season. After 30 June, EFI generates and saves that season’s awards the next time you open the app. It cannot run while the app/browser is closed.</p><div class="fields"><label>Season<select id="seasonSelect"></select></label><label>Season status<input id="seasonStatus" readonly></label></div><button class="primary" id="runAwards">Calculate / refresh season awards</button><div id="awardResults" class="item">No season awards calculated yet.</div></div><div class="card"><h2>Permanent Hall of Fame</h2><p class="hint">Season winners are archived with their player name, saved eFootball card image, award and season. Archived entries remain even if you later edit or remove a player.</p><div id="hallOfFame">No award winners archived yet.</div></div><div class="card"><h2>Competition honours</h2><p class="hint">Record titles and trophies your team wins. These are separate from individual player awards.</p><div class="fields"><label>Season<input id="tSeason" placeholder="2026/27"></label><label>Competition<input id="tComp" placeholder="League / Cup name"></label><label>Achievement<select id="tType"><option>League title</option><option>Cup winner</option><option>Runner-up</option><option>Continental title</option><option>Other trophy</option></select></label><label>Notes<input id="tNotes" placeholder="Optional"></label></div><button id="addTrophy">Save honour</button><div id="trophyList"></div></div></section>
+<section id="backup" class="page"><div class="card"><h2>Backup & restore</h2><p class="hint">Export your full database regularly. Data is saved locally in this browser; clearing website data can erase it.</p><button class="primary" id="export">Export EFI backup</button><label>Restore JSON backup<input id="import" type="file" accept="application/json"></label></div></section><footer>EFI v0.4 • Permanent Hall of Fame</footer></main>
 <script>
-const KEY='efi-v01-data';
-let db={players:[{id:crypto.randomUUID(),name:'Lionel Messi',position:'AMF',overall:0,goals:0,assists:0,appearances:0,notes:''},{id:crypto.randomUUID(),name:'Luis Suárez',position:'CF',overall:0,goals:0,assists:0,appearances:0,notes:''},{id:crypto.randomUUID(),name:'Lamine Yamal',position:'RWF',overall:0,goals:0,assists:0,appearances:0,notes:''}],matches:[],highlights:[]};
-try{const saved=localStorage.getItem(KEY);if(saved)db=JSON.parse(saved)}catch(e){}
-function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function switchTab(id,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById('heading').textContent=({overview:'Overview',matches:'Matches',squad:'Squad',highlights:'Highlights',vault:'Data Vault'})[id]}
-function openDialog(id){document.getElementById(id).showModal()}function closeDialog(id){document.getElementById(id).close()}
-function saveMatch(){const opponent=document.getElementById('opponent').value.trim();if(!opponent)return alert('Enter the opponent name.');const gf=Math.max(0,Number(document.getElementById('gf').value)||0),ga=Math.max(0,Number(document.getElementById('ga').value)||0);db.matches.unshift({id:crypto.randomUUID(),date:new Date().toISOString(),opponent,competition:document.getElementById('competition').value||'eFootball',gf,ga,result:gf>ga?'W':gf===ga?'D':'L',notes:document.getElementById('matchNotes').value});['opponent','matchNotes'].forEach(id=>document.getElementById(id).value='');document.getElementById('gf').value=0;document.getElementById('ga').value=0;closeDialog('matchDialog');persist()}
-function savePlayer(){const name=document.getElementById('playerName').value.trim();if(!name)return alert('Enter a player name.');db.players.push({id:crypto.randomUUID(),name,position:document.getElementById('position').value,overall:Number(document.getElementById('overall').value)||0,goals:0,assists:0,appearances:0,notes:document.getElementById('playerNotes').value});document.getElementById('playerName').value='';document.getElementById('overall').value='';document.getElementById('playerNotes').value='';closeDialog('playerDialog');persist()}
-function saveHighlight(){const title=document.getElementById('highlightTitle').value.trim();if(!title)return alert('Enter a highlight title.');db.highlights.unshift({id:crypto.randomUUID(),title,event:document.getElementById('eventType').value,date:document.getElementById('highlightDate').value||new Date().toISOString().slice(0,10)});document.getElementById('highlightTitle').value='';closeDialog('highlightDialog');persist()}
-function removeItem(type,id){if(!confirm('Delete this record?'))return;db[type]=db[type].filter(x=>x.id!==id);persist()}
-function exportBackup(){const blob=new Blob([JSON.stringify({...db,exportedAt:new Date().toISOString(),app:'EFI'},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='EFI-Backup.json';a.click();URL.revokeObjectURL(url)}
-function restoreBackup(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.players)||!Array.isArray(d.matches)||!Array.isArray(d.highlights))throw Error();if(!confirm('Replace the current EFI data with this backup?'))return;db={players:d.players,matches:d.matches,highlights:d.highlights};persist();alert('EFI backup restored.')}catch(err){alert('That file is not a valid EFI backup.')}e.target.value=''};reader.readAsText(file)}
-function render(){
-document.getElementById('mCount').textContent=db.matches.length;document.getElementById('wins').textContent=db.matches.filter(m=>m.result==='W').length;document.getElementById('goals').textContent=db.matches.reduce((a,m)=>a+m.gf,0);document.getElementById('pCount').textContent=db.players.length;
-const last=db.matches[0];document.getElementById('latest').className=last?'item':'empty';document.getElementById('latest').innerHTML=last?`<div class="itemmain"><b>${safe(last.opponent)}</b><small>${new Date(last.date).toLocaleDateString()} · ${safe(last.competition)}</small></div><div class="score">${last.gf} – ${last.ga}</div><span class="badge">${last.result}</span>`:'Your match archive starts here. Add a result in Matches.';
-document.getElementById('matchList').innerHTML=db.matches.length?db.matches.map(m=>`<div class="item"><div class="itemmain"><b>${safe(m.opponent)}</b><small>${safe(m.competition)} · ${new Date(m.date).toLocaleDateString()} ${m.notes?'· '+safe(m.notes):''}</small></div><div class="score">${m.gf}–${m.ga}</div><span class="badge">${m.result}</span><button class="close" aria-label="Delete" onclick="removeItem('matches','${m.id}')">×</button></div>`).join(''):'<div class="empty">No matches recorded yet. Add your first result above.</div>';
-document.getElementById('playerList').innerHTML=db.players.length?db.players.map(p=>`<div class="item"><div class="chip">${safe(p.position)}</div><div class="itemmain"><b>${safe(p.name)}</b><small>${p.appearances||0} appearances · ${p.goals||0} goals · ${p.assists||0} assists</small></div><b>${p.overall||'—'}</b><button class="close" onclick="removeItem('players','${p.id}')">×</button></div>`).join(''):'<div class="empty">Your squad is empty.</div>';
-document.getElementById('highlightList').innerHTML=db.highlights.length?db.highlights.map(h=>`<div class="item"><div class="chip">▶</div><div class="itemmain"><b>${safe(h.title)}</b><small>${safe(h.event)} · ${safe(h.date)}</small></div><button class="close" onclick="removeItem('highlights','${h.id}')">×</button></div>`).join(''):'<div class="empty">No moments logged yet.</div>';
+const K='efi-v02-data';let db={players:[],matches:[],highlights:[],trophies:[],awards:{},hallOfFame:[]},pending=[];try{db={...db,...JSON.parse(localStorage.getItem(K)||'{}')};db.trophies=db.trophies||[];db.awards=db.awards||{};db.hallOfFame=db.hallOfFame||[]}catch(e){}const $=x=>document.getElementById(x),n=x=>Math.max(0,+x||0),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const groups={attack:[['Shots','shots'],['Shots on target','sot'],['Non-penalty goals','npg'],['Big chances created','bigCreated'],['Big chances missed','bigMissed'],['Key passes','keyPasses'],['Touches in box','boxTouches'],['Crosses','crosses'],['Successful dribbles','dribbles'],['Possession %','possession'],['Passes attempted','passAtt'],['Passes completed','passComp'],['Progressive passes','progPass'],['Progressive carries','progCarries'],['Final-third entries','finalThird'],['Box entries','boxEntries'],['Line-breaking passes','lineBreak'],['Switches of play','switches'],['Offsides','offsides']],defence:[['Tackles','tackles'],['Tackles won','tacklesWon'],['Interceptions','interceptions'],['Blocked shots','blocks'],['Clearances','clearances'],['Recoveries','recoveries'],['Ground duels won','groundWon'],['Aerial duels won','aerialWon'],['Pressures','pressures'],['Counter-pressures','counterPress'],['Possessions lost','lost'],['Goals conceded','conceded'],['Saves','saves'],['Penalties saved','penSaved'],['Crosses claimed','crossesClaimed'],['Sweeper actions','sweeper'],['Keeper passes completed','keeperPassComp'],['Keeper passes attempted','keeperPassAtt']],advanced:[['Distance covered km','distance'],['Top speed km/h','topSpeed'],['Sprints','sprints'],['High-intensity runs','hiRuns'],['Accelerations','accelerations'],['xG estimate','xg'],['xGOT / PSxG estimate','xgot'],['xA estimate','xa'],['xThreat estimate','xt'],['PPDA estimate','ppda'],['Field tilt %','fieldTilt'],['OBV / VAEP estimate','obv'],['Pitch control estimate','pitchControl'],['xPass estimate','xpass']]};
+for(let [id,a] of Object.entries(groups))$(id).innerHTML=a.map(([l,k])=>`<label>${l}<input data-m="${k}" type="number" min="0" step="any"></label>`).join('');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
+function save(){localStorage.setItem(K,JSON.stringify(db));render()}let editId=null,img=null;
+$('pi').onchange=e=>{let f=e.target.files[0];if(f){let r=new FileReader();r.onload=()=>img=r.result;r.readAsDataURL(f)}};
+$('saveP').onclick=()=>{let name=$('pn').value.trim();if(!name)return alert('Enter player name');let p=editId?db.players.find(x=>x.id===editId):{id:Date.now(),stats:[]};Object.assign(p,{name,pos:$('pp').value,card:$('pc').value,age:n($('page').value)||null,goals:n($('pg').value),assists:n($('pa').value),apps:n($('pap').value),cs:n($('pcs').value)});if(img)p.image=img;if(!editId)db.players.push(p);editId=null;img=null;['pn','pp','pc','page'].forEach(x=>$(x).value='');['pg','pa','pap','pcs'].forEach(x=>$(x).value=0);$('pi').value='';save()};
+window.editPlayer=id=>{let p=db.players.find(x=>x.id===id);editId=id;img=p.image||null;$('pn').value=p.name;$('pp').value=p.pos;$('pc').value=p.card;$('page').value=p.age||'';$('pg').value=p.goals;$('pa').value=p.assists;$('pap').value=p.apps;$('pcs').value=p.cs||0;document.querySelector('[data-tab="players"]').click()};
+window.removePlayer=id=>{if(confirm('Delete this player?')){db.players=db.players.filter(p=>p.id!==id);save()}};
+function render(){$('games').textContent=db.matches.length;$('wins').textContent=db.matches.filter(m=>m.sf>m.sa).length;$('goals').textContent=db.matches.reduce((a,m)=>a+m.sf,0);$('squad').textContent=db.players.length;
+$('plist').innerHTML=db.players.map(p=>`<div class="item player"><img class="portrait" src="${p.image||''}" onerror="this.style.display='none'"><div style="flex:1"><b>${esc(p.name)}</b><div class="small">${esc(p.pos)} · ${esc(p.card)}</div><div>⚽ ${p.goals} · 🎯 ${p.assists} · ${p.apps} apps</div><div class="small">${p.cs||0} clean sheets</div><button onclick="editPlayer(${p.id})">Edit</button> <button onclick="removePlayer(${p.id})">Delete</button></div></div>`).join('')||'No players yet.';
+$('ep').innerHTML=db.players.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');$('hm').innerHTML=db.matches.map(m=>`<option value="${m.id}">${esc(m.opp)} ${m.sf}-${m.sa}</option>`).join('');
+$('topPlayers').innerHTML=db.players.slice().sort((a,b)=>b.goals-a.goals).slice(0,5).map(p=>`<div class="item">${esc(p.name)} <b style="float:right">${p.goals} goals · ${p.assists} assists</b></div>`).join('')||'Add players to begin.';
+$('mlist').innerHTML=db.matches.slice().reverse().map(m=>`<div class="item"><b>${m.sf}-${m.sa} vs ${esc(m.opp)}</b><div class="small">${esc(m.comp)} · ${new Date(m.date).toLocaleDateString()}</div><div class="small">Shots ${m.metrics.shots??'—'} · Possession ${m.metrics.possession??'—'}% · xG ${m.metrics.xg??'—'}</div></div>`).join('')||'No matches.';
+$('hlist').innerHTML=db.highlights.slice().reverse().map(h=>`<div class="item"><b>${esc(h.type)}</b> · ${esc(h.player)} <span class="small">${esc(h.time)}</span><div class="small">${esc(h.match)}</div>${esc(h.details)}${h.video?`<br><a href="${h.video}" download>Open clip</a>`:''}</div>`).join('')||'No highlights.'}
+$('addEvent').onclick=()=>{let p=db.players.find(x=>x.id===+$('ep').value);if(!p)return alert('Add a player first');pending.push({id:p.id,name:p.name,g:n($('eg').value),a:n($('ea').value),apps:n($('eap').value),cs:n($('ecs').value),rating:$('er').value,dr:n($('edr').value),kp:n($('ekp').value),tw:n($('etw').value),saves:n($('esv').value),gc:n($('egc').value)});$('pending').textContent=pending.map(e=>`${e.name}: +${e.g} goals, +${e.a} assists`).join(' · ');['eg','ea','ecs','edr','ekp','etw','esv','egc'].forEach(x=>$(x).value=0);$('eap').value=1;$('er').value=''};
+$('saveM').onclick=()=>{let opp=$('opp').value.trim();if(!opp)return alert('Enter opponent');let metrics={};document.querySelectorAll('[data-m]').forEach(x=>{if(x.value!=='')metrics[x.dataset.m]=+x.value});pending.forEach(e=>{let p=db.players.find(x=>x.id===e.id);if(p){p.goals+=e.g;p.assists+=e.a;p.apps+=e.apps;p.cs=(p.cs||0)+e.cs;p.stats=p.stats||[];p.stats.push({match:opp,date:Date.now(),goals:e.g,assists:e.a,apps:e.apps,cs:e.cs,rating:e.rating===''?null:+e.rating,dribbles:e.dr,keyPasses:e.kp,tacklesWon:e.tw,saves:e.saves,goalsConceded:e.gc})}});db.matches.push({id:Date.now(),opp,comp:$('comp').value,sf:n($('sf').value),sa:n($('sa').value),metrics,date:Date.now()});pending=[];$('pending').textContent='No player events added.';['opp','comp','notes'].forEach(x=>$(x).value='');document.querySelectorAll('[data-m]').forEach(x=>x.value='');$('sf').value=$('sa').value=0;save();document.querySelector('[data-tab="history"]').click();alert('Match saved; career totals updated.')};
+$('saveH').onclick=()=>{let file=$('hv').files[0],done=v=>{let m=db.matches.find(x=>x.id===+$('hm').value);db.highlights.push({type:$('ht').value,time:$('hmin').value,player:$('hplayer').value,details:$('hd').value,match:m?m.opp+' '+m.sf+'-'+m.sa:'Unlinked match',video:v});save();['hmin','hplayer','hd'].forEach(x=>$(x).value='');$('hv').value=''};if(file){let r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(file)}else done(null)};
+$('export').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='EFI-backup.json';a.click();URL.revokeObjectURL(u)};
+$('import').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.players)||!Array.isArray(d.matches)||!Array.isArray(d.highlights))throw 0;db=d;save();alert('Backup restored')}catch(x){alert('Invalid backup')}};
+
+function seasonKey(d=new Date()){let y=d.getFullYear(),m=d.getMonth();let start=m>=6?y:y-1;return `${start}/${String(start+1).slice(-2)}`}
+function seasonBounds(key){let y=+key.split('/')[0];return [new Date(y,6,1).getTime(),new Date(y+1,6,1).getTime()]}
+function seasonStats(p,key){let [a,b]=seasonBounds(key),rows=(p.stats||[]).filter(x=>x.date>=a&&x.date<b);return rows.reduce((z,x)=>{for(let k of ['goals','assists','apps','cs','dribbles','keyPasses','tacklesWon','saves','goalsConceded'])z[k]+=n(x[k]);if(x.rating!==null&&x.rating!==undefined&&x.rating>0){z.ratingSum+=+x.rating;z.ratingN++}return z},{goals:0,assists:0,apps:0,cs:0,dribbles:0,keyPasses:0,tacklesWon:0,saves:0,goalsConceded:0,ratingSum:0,ratingN:0})}
+function computeAwards(key){
+let rows=db.players.map(p=>({p,s:seasonStats(p,key)})).filter(x=>x.s.apps>0);
+let rated=rows.filter(x=>x.s.ratingN>0),avg=x=>x.s.ratingN?x.s.ratingSum/x.s.ratingN:0;
+let pick=(arr,score)=>arr.length?arr.slice().sort((a,b)=>score(b)-score(a))[0]:null;
+let awards=[];
+function add(name,w,why){
+ if(w)awards.push({
+  id:`${key}-${name}-${w.p.id}`,
+  name,player:w.p.name,playerId:w.p.id,
+  image:w.p.image||null,position:w.p.pos||'',card:w.p.card||'',
+  season:key,why,
+  stats:{...w.s,averageRating:avg(w)}
+ });
 }
-document.getElementById('highlightDate').value=new Date().toISOString().slice(0,10);render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script>
-</body></html>
+add('Ballon d’Or',pick(rows,x=>x.s.goals*2+x.s.assists*1.5+avg(x)*3+x.s.apps*.1),'Combined recorded goals, assists, appearances and match ratings');
+add('Golden Boot',pick(rows,x=>x.s.goals),'Most recorded goals');
+add('Golden Playmaker',pick(rows,x=>x.s.assists),'Most recorded assists');
+add('Most Appearances',pick(rows,x=>x.s.apps),'Most recorded appearances in this season');
+add('Best Dribbler',pick(rows,x=>x.s.dribbles),'Most recorded successful dribbles');
+add('Best Creator',pick(rows,x=>x.s.keyPasses),'Most recorded key passes');
+add('Best Defender',pick(rows,x=>x.s.tacklesWon),'Most recorded tackles won');
+let keepers=rows.filter(x=>/gk|goalkeeper|keeper/i.test(x.p.pos||''));
+add('Golden Glove',pick(keepers,x=>x.s.cs*3+x.s.saves-x.s.goalsConceded),'Recorded clean sheets, saves and goals conceded');
+add('Best Goalkeeper',pick(keepers,x=>x.s.cs*3+x.s.saves-x.s.goalsConceded),'Recorded goalkeeper contributions');
+add('Best Young Player',pick(rows.filter(x=>x.p.age&&x.p.age<=21),x=>x.s.goals*2+x.s.assists+avg(x)*2+x.s.apps*.1),'Eligible players aged 21 or under; player age must be entered');
+add('Players’ Player of the Season',pick(rated,x=>avg(x)),'Highest average manually entered match rating');
+let [seasonStart,seasonEnd]=seasonBounds(key);
+let puskas=db.highlights.filter(h=>h.type==='Goal'&&h.puskas&&h.date>=seasonStart&&h.date<seasonEnd);
+if(puskas.length){
+ let h=puskas[0],p=db.players.find(x=>x.name===h.player);
+ awards.push({id:`${key}-Puskas-${h.date}`,name:'Puskás Award',player:h.player||'Unassigned',playerId:p?.id||null,image:p?.image||null,position:p?.pos||'',card:p?.card||'',season:key,why:'Goal nominated by you from the highlight timeline',stats:{highlightTime:h.time||''}});
+}
+return awards;
+}
+function archiveSeasonAwards(key){
+ if(db.awards[key])return;
+ let winners=computeAwards(key);
+ db.awards[key]=winners;
+ db.hallOfFame=db.hallOfFame||[];
+ winners.forEach(a=>{
+  if(!db.hallOfFame.some(x=>x.id===a.id))db.hallOfFame.push({...a,archivedAt:Date.now()});
+ });
+ save();
+}
+function renderHallOfFame(){
+ let entries=(db.hallOfFame||[]).slice().sort((a,b)=>(b.season||'').localeCompare(a.season||''));
+ $('hallOfFame').innerHTML=entries.length?entries.map(a=>`<div class="item player">${a.image?`<img class="portrait" src="${a.image}" alt="${esc(a.player)} card">`:''}<div style="flex:1"><b>${esc(a.player)}</b><div>${esc(a.name)}</div><div class="small">${esc(a.season)} · ${esc(a.position)} ${esc(a.card)}</div><div class="small">${esc(a.why||'Season award winner')}</div></div></div>`).join(''):'No award winners archived yet.';
+}
+function renderAwards(){
+ let sel=$('seasonSelect');if(!sel)return;
+ let current=seasonKey();
+ let keys=new Set([current,...Object.keys(db.awards||{}),...db.matches.map(m=>seasonKey(new Date(m.date)))]);
+ sel.innerHTML=[...keys].sort().reverse().map(k=>`<option>${k}</option>`).join('');
+ if(!sel.value)sel.value=current;
+ let key=sel.value,[start,end]=seasonBounds(key),ended=Date.now()>=end;
+ $('seasonStatus').value=ended?'Season ended — archived awards available':'In progress — awards are provisional';
+ if(ended&&!db.awards[key])archiveSeasonAwards(key);
+ let saved=db.awards[key];
+ $('awardResults').innerHTML=saved?`<b>${key} Awards</b>`+saved.map(a=>`<div class="item player">${a.image?`<img class="portrait" src="${a.image}" alt="${esc(a.player)} card">`:''}<div style="flex:1"><b>${esc(a.name)}</b><br>${esc(a.player)}<div class="small">${esc(a.why)}</div></div></div>`).join(''):'No season awards saved for this season yet.';
+ $('trophyList').innerHTML=(db.trophies||[]).slice().reverse().map(t=>`<div class="item"><b>${esc(t.type)} — ${esc(t.comp)}</b><div class="small">${esc(t.season)} · ${esc(t.notes)}</div></div>`).join('')||'No honours recorded.';
+ renderHallOfFame();
+}
+$('runAwards').onclick=()=>{
+ let key=$('seasonSelect').value;if(!key)return;
+ let [a,b]=seasonBounds(key);
+ if(Date.now()<b&&!confirm('This season is still in progress. Calculate a provisional awards snapshot now? It will be saved permanently and will not auto-overwrite later.'))return;
+ if(db.awards[key]){alert('This season already has a saved awards record. It is preserved in the Hall of Fame.');return}
+ archiveSeasonAwards(key);renderAwards();alert('Awards archived in the permanent Hall of Fame.');
+};
+$('seasonSelect').onchange=renderAwards;
+$('addTrophy').onclick=()=>{let comp=$('tComp').value.trim();if(!comp)return alert('Enter competition name');db.trophies.push({season:$('tSeason').value.trim()||seasonKey(),comp,type:$('tType').value,notes:$('tNotes').value});$('tComp').value=$('tNotes').value='';save();renderAwards()};
+// A Puskás nominee is explicitly selected by the user from a recorded goal highlight.
+const oldSaveH=$('saveH').onclick;$('saveH').onclick=()=>{oldSaveH();setTimeout(()=>{let h=db.highlights[db.highlights.length-1];if(h&&h.type==='Goal'&&confirm('Nominate this goal for EFI Puskás Award?')){h.puskas=true;h.date=Date.now();save()}},100)};
+render();renderAwards();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script></body></html>

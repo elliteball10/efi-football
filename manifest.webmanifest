@@ -2,11 +2,9 @@
   "name": "EFI \u2014 Elite Football Intelligence",
   "short_name": "EFI",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
-  "background_color": "#080f17",
-  "theme_color": "#091018",
-  "description": "Personal eFootball match, squad and highlight archive.",
+  "background_color": "#08101d",
+  "theme_color": "#08101d",
   "icons": [
     {
       "src": "icon-192.png",

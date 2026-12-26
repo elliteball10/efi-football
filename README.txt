@@ -1,18 +1,18 @@
-EFI — iPhone installable web app (PWA), v0.1
+EFI v0.3 — Elite Football Intelligence
 
-This version can be added to an iPhone Home Screen and runs as a standalone app after it is hosted on HTTPS.
+Upload all six files in this folder to the existing GitHub repository, replacing the previous versions.
 
-FREE HOSTING SETUP WITH GITHUB PAGES
-1. On your Windows laptop, create/sign in to a GitHub account.
-2. Create a new public repository named efi-football.
-3. Upload all files in this folder (index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png).
-4. In the repository, open Settings → Pages.
-5. Under Build and deployment, choose Deploy from a branch; select main and /(root), then Save.
-6. Wait for GitHub Pages to publish the site. Open the Pages URL in Safari on your iPhone.
-7. In Safari, tap Share → Add to Home Screen → Add. EFI will appear as an app icon.
+New: Season Awards & Honours. EFI uses a July 1–June 30 season. On or after July 1, it generates and saves awards for the completed season the next time the app is opened. You can also calculate/refresh awards manually. Categories include Ballon d’Or, Golden Boot, Golden Playmaker, Best Dribbler, Best Creator, Best Defender, Most Goal Contributions, Iron Man Award, Best All-Rounder, Most Clean Sheets, Golden Glove, Best Goalkeeper, Best Young Player, Players’ Player of the Season and Puskás Award (user-nominated goal). Record team titles/trophies in Competition Honours.
 
-DATA
-Match, squad and highlight-log records are stored locally in the browser on the iPhone. In EFI open Vault → Export EFI Backup and save the JSON backup to iCloud Drive or Google Drive. Restore it from Vault → Restore.
+For meaningful awards, enter player ages and record player match events (goals, assists, appearances, clean sheets, dribbles, key passes, tackles won, saves, goals conceded and ratings). Awards use recorded data only; they are not official FIFA/Konami awards. Team trophies are entered manually. Puskás winner is nominated by you from a goal highlight.
 
-CURRENT SCOPE
-This is a functioning foundation: dashboard, match history, squad list, highlight log, offline shell and backup/restore. It does NOT yet record eFootball, analyse game footage, calculate automatic stats, or render cinematic video highlights. Those are future native iOS/ML milestones. The PWA is the fastest route to getting the foundation onto the iPhone without Xcode; a native ReplayKit app still requires an iOS build/signing process.
+Data remains local to this browser. Export backups regularly. Large uploaded images/videos can exceed browser storage limits. Physical and advanced match metrics remain manual/estimated. EFI cannot record eFootball automatically or access Konami private match data.
+
+
+EFI v0.4 additions:
+- Permanent Hall of Fame archives each season's award winners with player name, eFootball card image, award and season.
+- Award snapshots are saved locally and remain in the archive even if a player is later edited or removed.
+- Season-end awards are generated and archived automatically the first time EFI is opened after the season ends.
+- Player appearances baseline can be entered manually in the player form; each saved match can then add appearances through player match events.
+- Export EFI backup regularly. Local browser storage persists across normal app restarts, but clearing website data or losing the device can erase local-only data. Keep exported JSON backups.
+- Gameplay recording is not automatic. On iPhone, start Screen Recording manually from Control Centre before opening eFootball, then import a clip/highlight into EFI. iOS does not allow a web app to silently start recording another app.
