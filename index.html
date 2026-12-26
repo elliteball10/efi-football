@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091018"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EFI">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>EFI — Elite Football Intelligence</title>
+<style>
+:root{--bg:#080f17;--panel:#111c27;--panel2:#162330;--lime:#b9f45d;--muted:#91a0ad;--white:#f4f7f9;--line:#263645;--red:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{padding:calc(20px + env(safe-area-inset-top)) 19px 17px;background:linear-gradient(135deg,#132331,#080f17 75%);border-bottom:1px solid var(--line)}
+.brand{font-size:12px;letter-spacing:3px;color:var(--lime);font-weight:900}.headrow{display:flex;align-items:center;justify-content:space-between;margin-top:9px}h1{font-size:30px;letter-spacing:-1px;margin:0;font-weight:850}.sub{font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:5px}
+main{padding:18px;max-width:720px;margin:auto}.tab{display:none}.tab.active{display:block}.hero{background:linear-gradient(130deg,#1c3440,#111c27 70%);border:1px solid #314454;border-radius:22px;padding:20px;margin-bottom:15px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--lime);font-weight:800}.hero h2{font-size:28px;line-height:1.05;margin:11px 0}.hero p,.muted{color:var(--muted);font-size:13px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:13px 0}.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.tile .num{font-size:29px;font-weight:850;margin:8px 0}.tile .lab{font-size:10px;color:var(--muted);letter-spacing:1.2px;font-weight:800}.section{display:flex;align-items:center;justify-content:space-between;margin:23px 0 11px;font-weight:800;font-size:14px}.btn{border:0;border-radius:13px;background:var(--lime);color:#10170a;padding:13px 15px;font-weight:850;font-size:12px;letter-spacing:.4px;width:100%;margin:6px 0;cursor:pointer}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--white)}.btn.danger{background:#351e23;color:#ffaaaa}.item{display:flex;align-items:center;gap:12px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:9px 0}.chip{min-width:48px;height:45px;display:grid;place-items:center;background:#263a2a;color:var(--lime);border-radius:12px;font-weight:900;font-size:12px}.itemmain{flex:1;min-width:0}.itemmain b{display:block;font-size:14px}.itemmain small{display:block;color:var(--muted);margin-top:5px;font-size:11px}.score{font-size:20px;font-weight:900}.empty{padding:18px;border:1px dashed #3b4c5b;border-radius:15px;color:var(--muted);font-size:13px;line-height:1.5}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;background:#0b141eF2;border-top:1px solid var(--line);padding:9px 4px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(18px)}nav button{border:0;background:none;color:#81909d;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:55px}nav button span{font-size:19px}nav button.active{color:var(--lime)}
+dialog{border:1px solid #405261;background:#111c27;color:var(--white);border-radius:20px;width:calc(100% - 30px);max-width:480px;padding:20px}dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}dialog h3{margin:0 0 14px}label{display:block;color:var(--muted);font-size:11px;margin:12px 0 5px}input,select,textarea{width:100%;padding:13px;border:1px solid #354858;border-radius:11px;background:#09131d;color:white;font:inherit;font-size:14px}textarea{min-height:75px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}.close{float:right;background:none;color:var(--muted);border:0;font-size:22px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.badge{font-size:10px;color:var(--lime);font-weight:800;letter-spacing:1px}
+</style>
+</head>
+<body>
+<header><div class="brand">EFI / ELITE FOOTBALL INTELLIGENCE</div><div class="headrow"><div><h1 id="heading">Overview</h1><div class="sub">YOUR GAME. DECODED.</div></div><div style="color:var(--lime);font-size:27px">◈</div></div></header>
+<main>
+<section class="tab active" id="overview">
+<div class="hero"><div class="eyebrow">MATCHDAY COMMAND CENTRE</div><h2>Turn every match<br>into insight.</h2><p>Your personal eFootball performance archive. Build your season, understand your squad and keep every result.</p></div>
+<div class="grid">
+<div class="tile"><div class="lab">MATCHES</div><div class="num" id="mCount">0</div></div><div class="tile"><div class="lab">WINS</div><div class="num" id="wins">0</div></div>
+<div class="tile"><div class="lab">GOALS SCORED</div><div class="num" id="goals">0</div></div><div class="tile"><div class="lab">SQUAD PLAYERS</div><div class="num" id="pCount">0</div></div>
+</div>
+<div class="section">LATEST RESULT <span class="badge">SEASON TRACKER</span></div><div id="latest" class="empty">Your match archive starts here. Add a result in Matches.</div>
+<div class="section">EFI STANDARD</div><div class="card muted">Verified facts and AI estimates will be separated. EFI will explain its ratings instead of presenting uncertain statistics as exact.</div>
+</section>
+<section class="tab" id="matches">
+<div class="section">MATCH HISTORY <span class="badge">LOCAL ARCHIVE</span></div>
+<button class="btn" onclick="openDialog('matchDialog')">＋ ADD MATCH RESULT</button><div id="matchList"></div>
+</section>
+<section class="tab" id="squad">
+<div class="section">YOUR PLAYER DATABASE <span class="badge">SQUAD</span></div>
+<button class="btn" onclick="openDialog('playerDialog')">＋ ADD PLAYER</button><div id="playerList"></div>
+</section>
+<section class="tab" id="highlights">
+<div class="hero"><div class="eyebrow">THE EFI EDIT</div><h2>Your personal<br>match film archive.</h2><p>Start by logging goals, assists, saves and skill moments. Automated video capture and cinematic editing are later milestones.</p></div>
+<button class="btn" onclick="openDialog('highlightDialog')">＋ LOG A HIGHLIGHT</button><div id="highlightList"></div>
+</section>
+<section class="tab" id="vault">
+<div class="section">YOUR DATA. YOUR CONTROL.</div>
+<div class="card"><b>Local data vault</b><p class="muted">Your match records, squad and highlight log are stored on this device. Export backups regularly to iCloud Drive or Google Drive.</p></div>
+<button class="btn" onclick="exportBackup()">⇧ EXPORT EFI BACKUP (.JSON)</button>
+<button class="btn secondary" onclick="document.getElementById('restoreFile').click()">⇩ RESTORE FROM BACKUP</button><input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restoreBackup(event)">
+<div class="section">ABOUT EFI v0.1</div><div class="card muted">Foundation build: match history, squad database, player records, highlight log and portable backups. Live game capture, automated vision analysis, advanced ratings and rendered highlight videos are not implemented in this version.</div>
+<div class="hint" style="margin-top:14px">Data is saved in this browser's local storage. Export your backup before clearing browser data, changing devices or reinstalling.</div>
+</section>
+</main>
+<nav>
+<button class="active" data-tab="overview" onclick="switchTab('overview',this)"><span>⌂</span>HOME</button>
+<button data-tab="matches" onclick="switchTab('matches',this)"><span>◷</span>MATCHES</button>
+<button data-tab="squad" onclick="switchTab('squad',this)"><span>♙</span>SQUAD</button>
+<button data-tab="highlights" onclick="switchTab('highlights',this)"><span>▣</span>REELS</button>
+<button data-tab="vault" onclick="switchTab('vault',this)"><span>▤</span>VAULT</button>
+</nav>
+
+<dialog id="matchDialog"><button class="close" onclick="closeDialog('matchDialog')">×</button><h3>Record a match</h3>
+<label>Opponent</label><input id="opponent" placeholder="Opponent name">
+<label>Competition / mode</label><input id="competition" value="eFootball League">
+<div class="formrow"><div><label>Your goals</label><input id="gf" type="number" min="0" max="30" value="0"></div><div><label>Opponent goals</label><input id="ga" type="number" min="0" max="30" value="0"></div></div>
+<label>Notes</label><textarea id="matchNotes" placeholder="Tactics, standout moments…"></textarea><button class="btn" onclick="saveMatch()">SAVE MATCH</button></dialog>
+
+<dialog id="playerDialog"><button class="close" onclick="closeDialog('playerDialog')">×</button><h3>Add squad player</h3>
+<label>Player name</label><input id="playerName" placeholder="Player name">
+<div class="formrow"><div><label>Position</label><select id="position"><option>CF</option><option>SS</option><option>LWF</option><option>RWF</option><option>AMF</option><option>CMF</option><option>DMF</option><option>LB</option><option>RB</option><option>CB</option><option>GK</option></select></div><div><label>Overall rating</label><input id="overall" type="number" min="0" max="110" placeholder="Optional"></div></div>
+<label>Notes / playstyle</label><textarea id="playerNotes" placeholder="Card type, playstyle, strengths…"></textarea><button class="btn" onclick="savePlayer()">SAVE PLAYER</button></dialog>
+
+<dialog id="highlightDialog"><button class="close" onclick="closeDialog('highlightDialog')">×</button><h3>Log a highlight</h3>
+<label>Moment title</label><input id="highlightTitle" placeholder="e.g. Messi long-range winner">
+<label>Event type</label><select id="eventType"><option>Goal</option><option>Assist</option><option>Skill move</option><option>Save</option><option>Defensive play</option><option>Match winner</option><option>Other</option></select>
+<label>Date</label><input id="highlightDate" type="date"><button class="btn" onclick="saveHighlight()">SAVE MOMENT</button></dialog>
+<script>
+const KEY='efi-v01-data';
+let db={players:[{id:crypto.randomUUID(),name:'Lionel Messi',position:'AMF',overall:0,goals:0,assists:0,appearances:0,notes:''},{id:crypto.randomUUID(),name:'Luis Suárez',position:'CF',overall:0,goals:0,assists:0,appearances:0,notes:''},{id:crypto.randomUUID(),name:'Lamine Yamal',position:'RWF',overall:0,goals:0,assists:0,appearances:0,notes:''}],matches:[],highlights:[]};
+try{const saved=localStorage.getItem(KEY);if(saved)db=JSON.parse(saved)}catch(e){}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function switchTab(id,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById('heading').textContent=({overview:'Overview',matches:'Matches',squad:'Squad',highlights:'Highlights',vault:'Data Vault'})[id]}
+function openDialog(id){document.getElementById(id).showModal()}function closeDialog(id){document.getElementById(id).close()}
+function saveMatch(){const opponent=document.getElementById('opponent').value.trim();if(!opponent)return alert('Enter the opponent name.');const gf=Math.max(0,Number(document.getElementById('gf').value)||0),ga=Math.max(0,Number(document.getElementById('ga').value)||0);db.matches.unshift({id:crypto.randomUUID(),date:new Date().toISOString(),opponent,competition:document.getElementById('competition').value||'eFootball',gf,ga,result:gf>ga?'W':gf===ga?'D':'L',notes:document.getElementById('matchNotes').value});['opponent','matchNotes'].forEach(id=>document.getElementById(id).value='');document.getElementById('gf').value=0;document.getElementById('ga').value=0;closeDialog('matchDialog');persist()}
+function savePlayer(){const name=document.getElementById('playerName').value.trim();if(!name)return alert('Enter a player name.');db.players.push({id:crypto.randomUUID(),name,position:document.getElementById('position').value,overall:Number(document.getElementById('overall').value)||0,goals:0,assists:0,appearances:0,notes:document.getElementById('playerNotes').value});document.getElementById('playerName').value='';document.getElementById('overall').value='';document.getElementById('playerNotes').value='';closeDialog('playerDialog');persist()}
+function saveHighlight(){const title=document.getElementById('highlightTitle').value.trim();if(!title)return alert('Enter a highlight title.');db.highlights.unshift({id:crypto.randomUUID(),title,event:document.getElementById('eventType').value,date:document.getElementById('highlightDate').value||new Date().toISOString().slice(0,10)});document.getElementById('highlightTitle').value='';closeDialog('highlightDialog');persist()}
+function removeItem(type,id){if(!confirm('Delete this record?'))return;db[type]=db[type].filter(x=>x.id!==id);persist()}
+function exportBackup(){const blob=new Blob([JSON.stringify({...db,exportedAt:new Date().toISOString(),app:'EFI'},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='EFI-Backup.json';a.click();URL.revokeObjectURL(url)}
+function restoreBackup(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.players)||!Array.isArray(d.matches)||!Array.isArray(d.highlights))throw Error();if(!confirm('Replace the current EFI data with this backup?'))return;db={players:d.players,matches:d.matches,highlights:d.highlights};persist();alert('EFI backup restored.')}catch(err){alert('That file is not a valid EFI backup.')}e.target.value=''};reader.readAsText(file)}
+function render(){
+document.getElementById('mCount').textContent=db.matches.length;document.getElementById('wins').textContent=db.matches.filter(m=>m.result==='W').length;document.getElementById('goals').textContent=db.matches.reduce((a,m)=>a+m.gf,0);document.getElementById('pCount').textContent=db.players.length;
+const last=db.matches[0];document.getElementById('latest').className=last?'item':'empty';document.getElementById('latest').innerHTML=last?`<div class="itemmain"><b>${safe(last.opponent)}</b><small>${new Date(last.date).toLocaleDateString()} · ${safe(last.competition)}</small></div><div class="score">${last.gf} – ${last.ga}</div><span class="badge">${last.result}</span>`:'Your match archive starts here. Add a result in Matches.';
+document.getElementById('matchList').innerHTML=db.matches.length?db.matches.map(m=>`<div class="item"><div class="itemmain"><b>${safe(m.opponent)}</b><small>${safe(m.competition)} · ${new Date(m.date).toLocaleDateString()} ${m.notes?'· '+safe(m.notes):''}</small></div><div class="score">${m.gf}–${m.ga}</div><span class="badge">${m.result}</span><button class="close" aria-label="Delete" onclick="removeItem('matches','${m.id}')">×</button></div>`).join(''):'<div class="empty">No matches recorded yet. Add your first result above.</div>';
+document.getElementById('playerList').innerHTML=db.players.length?db.players.map(p=>`<div class="item"><div class="chip">${safe(p.position)}</div><div class="itemmain"><b>${safe(p.name)}</b><small>${p.appearances||0} appearances · ${p.goals||0} goals · ${p.assists||0} assists</small></div><b>${p.overall||'—'}</b><button class="close" onclick="removeItem('players','${p.id}')">×</button></div>`).join(''):'<div class="empty">Your squad is empty.</div>';
+document.getElementById('highlightList').innerHTML=db.highlights.length?db.highlights.map(h=>`<div class="item"><div class="chip">▶</div><div class="itemmain"><b>${safe(h.title)}</b><small>${safe(h.event)} · ${safe(h.date)}</small></div><button class="close" onclick="removeItem('highlights','${h.id}')">×</button></div>`).join(''):'<div class="empty">No moments logged yet.</div>';
+}
+document.getElementById('highlightDate').value=new Date().toISOString().slice(0,10);render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
