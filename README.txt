@@ -1,18 +1,26 @@
-EFI v0.3 — Elite Football Intelligence
+EFI v0.5 — Match Video Lab update
 
-Upload all six files in this folder to the existing GitHub repository, replacing the previous versions.
+This is a three-file update for the existing EFI repository. It preserves the existing v0.4 index.html, manifest and icons.
 
-New: Season Awards & Honours. EFI uses a July 1–June 30 season. On or after July 1, it generates and saves awards for the completed season the next time the app is opened. You can also calculate/refresh awards manually. Categories include Ballon d’Or, Golden Boot, Golden Playmaker, Best Dribbler, Best Creator, Best Defender, Most Goal Contributions, Iron Man Award, Best All-Rounder, Most Clean Sheets, Golden Glove, Best Goalkeeper, Best Young Player, Players’ Player of the Season and Puskás Award (user-nominated goal). Record team titles/trophies in Competition Honours.
+Upload/replace these files in the repository root:
+- efi-v05.js
+- sw.js
+- README.txt
 
-For meaningful awards, enter player ages and record player match events (goals, assists, appearances, clean sheets, dribbles, key passes, tackles won, saves, goals conceded and ratings). Awards use recorded data only; they are not official FIFA/Konami awards. Team trophies are entered manually. Puskás winner is nominated by you from a goal highlight.
+New:
+- Video Lab navigation page.
+- Import multiple full-match recordings or short clips.
+- Playback of imported recordings.
+- IndexedDB video storage, separate from the EFI career database.
+- Create multiple match segments from one recording with timestamps, teams and score.
+- Recording and segment management.
 
-Data remains local to this browser. Export backups regularly. Large uploaded images/videos can exceed browser storage limits. Physical and advanced match metrics remain manual/estimated. EFI cannot record eFootball automatically or access Konami private match data.
+Preserved:
+- Existing player database, card images, career baselines, match reports, highlights, season awards, permanent Hall of Fame, competition honours and JSON backup/restore. Existing index.html is intentionally not replaced.
 
-
-EFI v0.4 additions:
-- Permanent Hall of Fame archives each season's award winners with player name, eFootball card image, award and season.
-- Award snapshots are saved locally and remain in the archive even if a player is later edited or removed.
-- Season-end awards are generated and archived automatically the first time EFI is opened after the season ends.
-- Player appearances baseline can be entered manually in the player form; each saved match can then add appearances through player match events.
-- Export EFI backup regularly. Local browser storage persists across normal app restarts, but clearing website data or losing the device can erase local-only data. Keep exported JSON backups.
-- Gameplay recording is not automatic. On iPhone, start Screen Recording manually from Control Centre before opening eFootball, then import a clip/highlight into EFI. iOS does not allow a web app to silently start recording another app.
+Important:
+- The video lab currently supports import, playback and manual segmentation. It does not yet automatically recognise cards, read scoreboards, detect events or calculate player ratings from video.
+- It will not add unverified video statistics to career totals.
+- Videos live in this browser's IndexedDB and are not included in the existing JSON backup. Keep the original video files in Photos/Files as your backup.
+- iPhone screen recording must be started manually from Control Centre; a web app cannot silently record eFootball.
+- The service worker injects the Video Lab script into the existing app page. After publishing, open EFI once online and refresh/reopen if the new tab does not appear immediately.
